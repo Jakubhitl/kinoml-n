@@ -93,7 +93,7 @@
     }
 
     @media (pointer: fine) {
-      body, a, button, select, input, .menu-btn, .close-modal, .seat, .simple-seat-btn { cursor: none; }
+      body, a, button, select, input, .menu-btn, .close-modal, .map-seat-btn { cursor: none; }
       .cursor-dot {
         width: 7px; height: 7px; background: var(--gold-light);
         position: fixed; top: 0; left: 0; border-radius: 50%;
@@ -116,35 +116,35 @@
     /* NAVIGACE */
     nav {
       position: fixed; top: 0; left: 0; width: 100%;
-      padding: 18px 5%;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      background: rgba(5, 5, 7, 0.6);
+      padding: 16px 4%;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      background: rgba(5, 5, 7, 0.65);
       backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       z-index: 1000;
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     nav.scrolled {
-      padding: 12px 5%;
+      padding: 12px 4%;
       background: rgba(7, 7, 10, 0.94);
       box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
       border-bottom: 1px solid var(--border-gold);
     }
 
-    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .nav-brand {
       display: flex; align-items: center; gap: 8px;
       text-decoration: none; color: #fff;
-      font-family: var(--font-display); font-weight: 700; font-size: 1rem;
-      letter-spacing: 1.5px;
+      font-family: var(--font-display); font-weight: 700; font-size: 0.96rem;
+      letter-spacing: 1.4px; white-space: nowrap;
     }
 
-    .nav-center { flex-grow: 1; display: flex; justify-content: center; }
-    nav ul { list-style: none; display: flex; gap: 22px; align-items: center; }
+    .nav-center { flex-grow: 1; display: flex; justify-content: flex-end; }
+    nav ul { list-style: none; display: flex; gap: 18px; align-items: center; }
     nav ul a {
-      color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.82rem;
-      text-transform: uppercase; letter-spacing: 1.2px; transition: color 0.25s ease;
-      position: relative; padding: 6px 0;
+      color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 1.1px; transition: color 0.25s ease;
+      position: relative; padding: 6px 0; white-space: nowrap;
     }
     nav ul a::after {
       content: ""; position: absolute; bottom: 0; left: 50%; width: 0; height: 2px;
@@ -158,11 +158,11 @@
       color: var(--bg-void);
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       border: none;
-      padding: 9px 20px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       transition: all 0.3s ease;
       display: inline-flex;
       align-items: center;
@@ -183,7 +183,7 @@
     .menu-btn.open span:nth-child(2) { opacity: 0; }
     .menu-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1140px) {
       .menu-btn { display: flex; }
       .nav-brand { display: none; }
       .nav-center ul {
@@ -349,7 +349,6 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
-      margin-bottom: 48px;
     }
     @media (min-width: 900px) {
       .movies-grid { grid-template-columns: repeat(3, 1fr); }
@@ -537,96 +536,6 @@
       box-shadow: 0 10px 24px rgba(212, 175, 55, 0.42);
     }
 
-    /* CENÍK SEDADEL */
-    .pricing-overview-card {
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.85), rgba(10, 10, 14, 0.96));
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 30px 24px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
-    }
-    .pricing-overview-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .pricing-overview-header h3 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: #fff;
-    }
-    .pricing-note-pill {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: var(--gold-light);
-    }
-    .pricing-seats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    @media (min-width: 768px) {
-      .pricing-seats-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (min-width: 1080px) {
-      .pricing-seats-grid { grid-template-columns: repeat(6, 1fr); }
-    }
-    .price-seat-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 16px 14px;
-      text-align: center;
-      transition: all 0.25s ease;
-    }
-    .price-seat-item:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-2px);
-    }
-    .price-seat-item.vip {
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(20, 18, 12, 0.9));
-      border-color: rgba(212, 175, 55, 0.55);
-    }
-    .psi-num {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-      margin-bottom: 4px;
-    }
-    .psi-pos {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-    .psi-price {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .psi-tier {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
-      color: #d4d4d8;
-    }
-    .price-seat-item.vip .psi-tier {
-      background: var(--gold);
-      color: var(--bg-void);
-    }
-
     /* O KINĚ */
     .kino-container {
       display: grid;
@@ -718,7 +627,7 @@
     }
 
     /* =========================================================================
-       3D PROHLÍDKA & JEDNODUCHÁ REZERVACE SEDADLA
+       3D PROHLÍDKA & MAPA SÁLU (ODDĚLENÁ REZERVACE)
        ========================================================================= */
     .virtual-tour-wrapper {
       max-width: 1240px;
@@ -778,23 +687,13 @@
       user-select: none;
     }
     @media (min-width: 768px) {
-      .vt-stage { height: 540px; }
+      .vt-stage { height: 530px; }
     }
     .vt-stage.bg-aurora {
       background: radial-gradient(circle at 20% 25%, #ff2a85 0%, transparent 45%),
                   radial-gradient(circle at 80% 30%, #00d2ff 0%, transparent 50%),
                   radial-gradient(circle at 50% 85%, #ff9a00 0%, transparent 55%),
                   linear-gradient(135deg, #160933 0%, #0b2545 50%, #2b0f3a 100%);
-    }
-    .vt-stage.bg-sunset {
-      background: radial-gradient(circle at 75% 20%, #ffbe0b 0%, transparent 45%),
-                  radial-gradient(circle at 25% 75%, #fb5607 0%, transparent 50%),
-                  linear-gradient(135deg, #3a0ca3 0%, #7209b7 50%, #f72585 100%);
-    }
-    .vt-stage.bg-emerald {
-      background: radial-gradient(circle at 30% 20%, #06d6a0 0%, transparent 45%),
-                  radial-gradient(circle at 80% 80%, #118ab2 0%, transparent 50%),
-                  linear-gradient(135deg, #073b4c 0%, #1b4332 55%, #3c096c 100%);
     }
     .vt-stage.bg-cinema-dark {
       background: radial-gradient(circle at 50% 35%, #1d162b 0%, #07070c 70%, #020204 100%);
@@ -905,20 +804,22 @@
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.5); opacity: 0.5; }
     }
+
+    /* KARTA SEDADLA VE 3D PROHLÍDCE S DOSTUPNÝMI FILMY */
     .vt-info-drawer {
       position: absolute;
       bottom: 18px;
       left: 18px;
       right: 18px;
-      max-width: 480px;
-      background: rgba(10, 10, 14, 0.95);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      max-width: 520px;
+      background: rgba(10, 10, 14, 0.96);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--gold);
       border-radius: 20px;
       padding: 20px 22px;
       z-index: 15;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92);
       display: none;
       animation: slideUp 0.25s ease;
     }
@@ -938,12 +839,79 @@
       padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
     }
     .vt-info-drawer h4 { font-size: 1.12rem; color: #fff; margin-bottom: 6px; padding-right: 20px; }
-    .vt-info-drawer p { font-size: 0.86rem; line-height: 1.6; color: #d4d4d8; margin: 0; }
+    .vt-info-drawer p { font-size: 0.85rem; line-height: 1.55; color: #d4d4d8; margin: 0; }
+
+    .vt-avail-movies-box {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: none;
+    }
+    .vt-avail-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .vt-avail-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .vt-avail-movie-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+    .vt-avail-movie-item:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-light);
+    }
+    .vt-avail-movie-item span.badge-free {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--bg-void);
+      background: var(--gold-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
     .vt-drawer-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 14px;
+    }
+    .vt-reserve-seat-cta {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-void);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      transition: all 0.2s ease;
+    }
+    .vt-reserve-seat-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
     }
     .vt-standup-btn {
       background: rgba(255, 255, 255, 0.08);
@@ -959,80 +927,119 @@
       color: var(--gold-light);
     }
 
-    /* JEDNODUCHÁ RYCHLÁ REZERVACE PŘÍMO POD 3D SÁLEM */
-    .simple-booking-bar {
-      margin-top: 20px;
-      background: linear-gradient(145deg, rgba(18, 18, 25, 0.94), rgba(9, 9, 13, 0.98));
+    /* SAMOSTATNÁ MAPA SÁLU & REZERVACE POD 3D PROHLÍDKOU */
+    .hall-map-booking-card {
+      margin-top: 26px;
+      background: linear-gradient(145deg, rgba(18, 18, 25, 0.95), rgba(9, 9, 13, 0.99));
       border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.8);
+      border-radius: 26px;
+      padding: 28px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
     @media (min-width: 768px) {
-      .simple-booking-bar { padding: 28px 30px; }
+      .hall-map-booking-card { padding: 34px 36px; }
     }
-    .simple-booking-grid {
+    .hall-map-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hall-map-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .hall-map-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .hall-map-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 28px;
       align-items: start;
     }
     @media (min-width: 960px) {
-      .simple-booking-grid { grid-template-columns: 1.15fr 1fr; }
+      .hall-map-grid { grid-template-columns: 1.15fr 1fr; gap: 36px; }
     }
-    .sb-block-title {
-      font-size: 0.78rem;
+
+    /* Vizuální 2D mapa sálu */
+    .cinema-2d-map-box {
+      background: rgba(6, 6, 9, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 22px 18px;
+    }
+    .map-screen-bar {
+      width: 86%;
+      max-width: 380px;
+      margin: 0 auto 24px;
+      text-align: center;
+      padding: 8px 12px;
+      border-top: 3px solid var(--gold);
+      border-radius: 50% 50% 0 0 / 12px 12px 0 0;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.22), transparent);
+      font-size: 0.72rem;
       font-weight: 800;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
       color: var(--gold-light);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
     }
-    .simple-seats-grid {
+    .map-couch-row {
+      margin-bottom: 16px;
+    }
+    .map-row-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .map-couch-seats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 10px;
     }
-    .simple-seat-btn {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.5px solid rgba(212, 175, 55, 0.4);
+    .map-seat-btn {
+      background: rgba(20, 20, 28, 0.9);
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
       color: #fff;
-      border-radius: 14px;
-      padding: 12px 8px;
+      border-radius: 12px;
+      padding: 14px 8px;
       text-align: center;
       font-family: var(--font-sans);
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .simple-seat-btn:hover:not(.occupied) {
+    .map-seat-btn:hover:not(.occupied) {
       background: rgba(212, 175, 55, 0.16);
       border-color: var(--gold-light);
       transform: translateY(-2px);
     }
-    .simple-seat-btn.active {
+    .map-seat-btn.active {
       background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
       border-color: #fff !important;
       color: var(--bg-void) !important;
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.55);
     }
-    .simple-seat-btn.occupied {
-      background: rgba(35, 16, 20, 0.75) !important;
+    .map-seat-btn.occupied {
+      background: rgba(35, 16, 20, 0.8) !important;
       border-color: rgba(239, 68, 68, 0.45) !important;
       color: rgba(255, 255, 255, 0.35) !important;
       cursor: not-allowed;
     }
-    .ssb-title {
+    .msb-num {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 800;
     }
-    .ssb-sub {
+    .msb-pos {
       display: block;
       font-size: 0.72rem;
       opacity: 0.85;
@@ -1040,18 +1047,32 @@
     }
     .sb-legend {
       display: flex;
-      gap: 16px;
+      justify-content: center;
+      gap: 18px;
       flex-wrap: wrap;
       font-size: 0.75rem;
       color: var(--text-muted);
-      margin-top: 12px;
+      margin-top: 14px;
+    }
+    .sb-block-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .sb-summary-pill {
       background: rgba(212, 175, 55, 0.12);
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-size: 0.86rem;
       color: #f4f4f6;
       display: flex;
@@ -1180,14 +1201,14 @@
     }
 
     /* FORMULÁŘE */
-    form input:not([type="checkbox"]), form select, .modal-content input:not([type="checkbox"]), .glass-card-form input:not([type="checkbox"]), .simple-booking-bar input:not([type="checkbox"]), .simple-booking-bar select {
+    form input:not([type="checkbox"]), form select, .modal-content input:not([type="checkbox"]), .glass-card-form input:not([type="checkbox"]), .hall-map-booking-card input:not([type="checkbox"]), .hall-map-booking-card select {
       width: 100%; padding: 14px 16px; margin-bottom: 12px;
       border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12);
       background: rgba(5, 5, 8, 0.78); color: #fff; font-family: var(--font-sans);
       font-size: 0.93rem; -webkit-appearance: none; transition: all 0.25s ease;
       display: block;
     }
-    form input:not([type="checkbox"]):focus, form select:focus, .modal-content input:not([type="checkbox"]):focus, .glass-card-form input:not([type="checkbox"]):focus, .simple-booking-bar input:not([type="checkbox"]):focus, .simple-booking-bar select:focus {
+    form input:not([type="checkbox"]):focus, form select:focus, .modal-content input:not([type="checkbox"]):focus, .glass-card-form input:not([type="checkbox"]):focus, .hall-map-booking-card input:not([type="checkbox"]):focus, .hall-map-booking-card select:focus {
       outline: none; border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
       background: rgba(8, 8, 12, 0.96);
@@ -1506,12 +1527,12 @@
 
       <div class="trailer-modal-footer">
         <a id="trailer-youtube-fallback" href="https://www.youtube.com" target="_blank" rel="noopener" class="btn-glass-secondary" style="padding: 10px 16px; font-size: 0.78rem;">↗ Otevřít přímo na YouTube</a>
-        <button type="button" id="trailer-book-btn" class="btn-gold-primary" style="padding: 10px 18px; font-size: 0.8rem;">🪑 Vybrat sedadlo a rezervovat</button>
+        <button type="button" id="trailer-book-btn" class="btn-gold-primary" style="padding: 10px 18px; font-size: 0.8rem;">🪑 Vybrat místo v mapě sálu</button>
       </div>
     </div>
   </div>
 
-  <!-- NAVIGACE (BEZ NÁZVU AKTUALIZACE) -->
+  <!-- NAVIGACE -->
   <nav id="navbar">
     <div class="nav-left">
       <a href="#uvod" class="nav-brand">KINO VE MLÝNĚ</a>
@@ -1522,7 +1543,8 @@
         <li><a href="#uvod" onclick="closeMenu()">Domů</a></li>
         <li><a href="#program" onclick="closeMenu()">Program</a></li>
         <li><a href="#kino" onclick="closeMenu()">O kině</a></li>
-        <li><a href="#virtualni-kino" onclick="closeMenu()">3D Sál &amp; Vstupenky</a></li>
+        <li><a href="#virtualni-kino" onclick="closeMenu()">3D Sál</a></li>
+        <li><a href="#mapa-salu" onclick="closeMenu()">Rezervace</a></li>
         <li><a href="#rekonstrukce" onclick="closeMenu()">Rekonstrukce</a></li>
         <li><a href="#kinoid" onclick="closeMenu()">KinoID</a></li>
         <li><a href="#originals" onclick="closeMenu()">Originals</a></li>
@@ -1544,8 +1566,8 @@
       <h1>Kino ve mlýně</h1>
       <p>Soukromé komorní kino v historických prostorech Steinmetzova mlýna ve Vémyslicích. Kapacita pouhých 6 míst, 120" plátno a nezapomenutelná filmová atmosféra.</p>
       <div class="hero-actions">
-        <a href="#virtualni-kino" class="btn-gold-primary">🎥 3D Sál &amp; Rezervace</a>
-        <a href="#program" class="btn-glass-secondary">🎬 Program 2027</a>
+        <a href="#mapa-salu" class="btn-gold-primary">🪑 Rezervace místa</a>
+        <a href="#virtualni-kino" class="btn-glass-secondary">🎥 3D Prohlídka sálu</a>
       </div>
     </div>
     <div class="scroll-cue">
@@ -1561,7 +1583,7 @@
       <h2>Aktuální Program</h2>
     </div>
     <p class="section-subtitle" data-aos="fade-up" data-aos-delay="80">
-      Přinášíme přehled tří hlavních promítání sezóny 2027 v Kině ve mlýně. Vyber si film, pusť si trailer a rezervuj své konkrétní sedadlo přímo ve 3D sále.
+      Přinášíme přehled tří hlavních promítání sezóny 2027 v Kině ve mlýně. Vyber si film, pusť si trailer a zarezervuj své místo v mapě sálu.
     </p>
 
     <div class="program-container">
@@ -1589,7 +1611,7 @@
             </p>
             <div class="movie-card-actions">
               <button type="button" class="btn-trailer" onclick="openTrailerModal('avengers')">▶ Trailer</button>
-              <button type="button" class="btn-book-movie" onclick="goTo3DBooking('avengers')">🪑 Vybrat sedadlo</button>
+              <button type="button" class="btn-book-movie" onclick="goToHallMap('avengers')">🪑 Vybrat sedadlo</button>
             </div>
           </div>
         </article>
@@ -1617,7 +1639,7 @@
             </p>
             <div class="movie-card-actions">
               <button type="button" class="btn-trailer" onclick="openTrailerModal('spiderman')">▶ Trailer</button>
-              <button type="button" class="btn-book-movie" onclick="goTo3DBooking('spiderman')">🪑 Vybrat sedadlo</button>
+              <button type="button" class="btn-book-movie" onclick="goToHallMap('spiderman')">🪑 Vybrat sedadlo</button>
             </div>
           </div>
         </article>
@@ -1645,56 +1667,10 @@
             </p>
             <div class="movie-card-actions">
               <button type="button" class="btn-trailer" onclick="openTrailerModal('slunce')">▶ Trailer</button>
-              <button type="button" class="btn-book-movie" onclick="goTo3DBooking('slunce')">🪑 Vybrat sedadlo</button>
+              <button type="button" class="btn-book-movie" onclick="goToHallMap('slunce')">🪑 Vybrat sedadlo</button>
             </div>
           </div>
         </article>
-      </div>
-
-      <!-- PŘEHLED CENÍKU SEDADEL PRO SEZÓNU 2027 -->
-      <div class="pricing-overview-card" data-aos="fade-up">
-        <div class="pricing-overview-header">
-          <h3>🎟️ Ceník sedadel pro všechna promítání (2027)</h3>
-          <span class="pricing-note-pill">Fixní ceny dle výhledu • Kapacita 6 míst</span>
-        </div>
-        <div class="pricing-seats-grid">
-          <div class="price-seat-item">
-            <div class="psi-num">Sedadlo 1</div>
-            <div class="psi-pos">1. gauč • Vlevo</div>
-            <div class="psi-price">50 Kč</div>
-            <span class="psi-tier">Základní</span>
-          </div>
-          <div class="price-seat-item">
-            <div class="psi-num">Sedadlo 2</div>
-            <div class="psi-pos">1. gauč • Střed</div>
-            <div class="psi-price">55 Kč</div>
-            <span class="psi-tier">Standard</span>
-          </div>
-          <div class="price-seat-item">
-            <div class="psi-num">Sedadlo 3</div>
-            <div class="psi-pos">1. gauč • Vpravo</div>
-            <div class="psi-price">50 Kč</div>
-            <span class="psi-tier">Základní</span>
-          </div>
-          <div class="price-seat-item">
-            <div class="psi-num">Sedadlo 4</div>
-            <div class="psi-pos">2. gauč • Vlevo</div>
-            <div class="psi-price">55 Kč</div>
-            <span class="psi-tier">Standard</span>
-          </div>
-          <div class="price-seat-item vip">
-            <div class="psi-num">👑 Sedadlo 5</div>
-            <div class="psi-pos">2. gauč • Střed</div>
-            <div class="psi-price">65 Kč</div>
-            <span class="psi-tier">VIP Výhled &amp; Zvuk</span>
-          </div>
-          <div class="price-seat-item">
-            <div class="psi-num">Sedadlo 6</div>
-            <div class="psi-pos">2. gauč • Vpravo</div>
-            <div class="psi-price">55 Kč</div>
-            <span class="psi-tier">Standard</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -1743,14 +1719,14 @@
     </div>
   </section>
 
-  <!-- ZJEDNODUŠENÁ 3D PROHLÍDKA & REZERVACE MÍSTA -->
+  <!-- 3D PROHLÍDKA SÁLU + SAMOSTATNÁ MAPA SÁLU PRO REZERVACI -->
   <section id="virtualni-kino" style="background: #060609;">
     <div class="section-header" data-aos="fade-up">
-      <span class="section-kicker">3D Sál &amp; Rezervace</span>
-      <h2>3D Prohlídka &amp; Rezervace</h2>
+      <span class="section-kicker">Virtuální prohlídka</span>
+      <h2>3D Prohlídka Sálu</h2>
     </div>
     <p class="virtual-tour-subtitle" data-aos="fade-up" data-aos-delay="100">
-      Vyber si <strong>film</strong>, klikni na <strong>sedadlo (1–6)</strong> přímo ve 3D nebo v přehledu níže a jedním krokem si ho rezervuj.
+      Prohlédni si celý sál ve 3D. Když ve 3D klikneš na některé ze <strong>sedadel (1–6)</strong>, posadíš se na něj, uvidíš <strong>filmy dostupné s tímto místem</strong> a můžeš ho rovnou přejít rezervovat do mapy sálu.
     </p>
 
     <div class="virtual-tour-wrapper" data-aos="zoom-in" data-aos-delay="150">
@@ -1765,12 +1741,12 @@
       <!-- 3D Plátno scény -->
       <div class="vt-stage bg-aurora" id="vt-stage">
         <canvas id="cinema-3d-canvas"></canvas>
-        <div class="vt-hover-tooltip" id="vt-hover-tooltip">🪑 Klikni a posaď se</div>
+        <div class="vt-hover-tooltip" id="vt-hover-tooltip">🪑 Klikni pro výhled a dostupné filmy</div>
 
         <!-- Horní HUD ovládání -->
         <div class="vt-hud-top">
           <div class="vt-badge">
-            <strong>3D Sál:</strong> Klikni na sedadlo pro výhled a výběr • Tažením otáčej
+            <strong>3D Prohlídka:</strong> Klikni na sedadlo pro výhled a dostupné filmy • Tažením otáčej
           </div>
           <div class="vt-top-actions">
             <button class="vt-mini-btn" id="vt-lights-btn" onclick="toggleCinemaLights()">💡 Zhasnout sál</button>
@@ -1789,107 +1765,126 @@
         <button class="vt-hotspot" id="hs-couch1" onclick="open3DInfo('couch1')"><span class="hs-dot"></span> 1. gauč (1–3)</button>
         <button class="vt-hotspot" id="hs-couch2" onclick="open3DInfo('couch2')"><span class="hs-dot"></span> 2. gauč (4–6)</button>
 
-        <!-- Informační karta při rozkliknutí komponenty nebo sedadla -->
+        <!-- Informační karta při kliknutí na sedadlo nebo komponentu -->
         <div class="vt-info-drawer" id="vt-info-drawer">
           <button class="vt-info-close" onclick="close3DInfo()">&times;</button>
           <span class="vt-info-tag" id="vt-info-tag">Vybavení sálu</span>
           <h4 id="vt-info-title">Název prvku</h4>
           <p id="vt-info-desc">Detailní popis vybraného prvku v kině.</p>
+
+          <!-- Filmy dostupné s tímto místem -->
+          <div class="vt-avail-movies-box" id="vt-avail-movies-box">
+            <span class="vt-avail-label">🎬 Filmy dostupné s tímto místem:</span>
+            <div class="vt-avail-chips" id="vt-avail-chips"></div>
+          </div>
+
           <div class="vt-drawer-actions">
-            <button class="vt-standup-btn" id="vt-standup-btn" onclick="standUpFromSeat()">🚶 Vstát ze sedadla</button>
+            <button type="button" class="vt-reserve-seat-cta" id="vt-reserve-seat-cta" onclick="transferSeatToHallMap()">🪑 Rezervovat místo</button>
+            <button type="button" class="vt-standup-btn" id="vt-standup-btn" onclick="standUpFromSeat()">🚶 Vstát ze sedadla</button>
           </div>
         </div>
       </div>
 
-      <!-- ZJEDNODUŠENÁ REZERVACE PŘÍMO POD 3D SÁLEM -->
-      <div class="simple-booking-bar" id="studio-3d-booking">
-        <div class="simple-booking-grid">
-          <!-- Levá část: Výběr filmu + klikací sedadla 1–6 -->
+      <!-- SAMOSTATNÁ MAPA SÁLU & REZERVACE MÍSTA -->
+      <div class="hall-map-booking-card" id="mapa-salu">
+        <div class="hall-map-header">
+          <span class="section-kicker" style="margin-bottom: 6px;">Online rezervace</span>
+          <h3>Mapa sálu &amp; Rezervace místa</h3>
+          <p>Zvol film, vyber si volné místo v plánku sálu a potvrď rezervaci.</p>
+        </div>
+
+        <div class="hall-map-grid">
+          <!-- Levá strana: Výběr filmu + Mapa sálu -->
           <div>
             <div class="sb-block-title">
-              <span>1. Vyber film a místo (posadí tě i do 3D)</span>
-              <button type="button" class="vt-mini-btn" onclick="openTrailerModal(currentStudioMovieKey)">▶ Pustit trailer</button>
+              <span>1. Vyber promítaný film</span>
+              <button type="button" class="vt-mini-btn" onclick="openTrailerModal(currentMapMovieKey)">▶ Pustit trailer</button>
             </div>
 
-            <select id="simple-movie-select" onchange="selectStudioMovie(this.value)" style="margin-bottom: 14px;">
+            <select id="map-movie-select" onchange="selectMapMovie(this.value)" style="margin-bottom: 18px;">
               <option value="avengers">Avengers: Doomsday (So 22. 5. 2027 • 15:00)</option>
               <option value="spiderman">Spider-Man: Brand New Day (So 10. 7. 2027 • 15:00)</option>
               <option value="slunce">Slunce, seno, jahody (So 31. 7. 2027 • 15:00)</option>
             </select>
 
-            <div class="sb-block-title" style="margin-top: 6px;">
-              <span>2. Klikni na volné sedadlo</span>
-              <span style="font-size: 0.72rem; color: var(--text-muted);">1. řada (1–3) • 2. řada (4–6)</span>
+            <div class="sb-block-title">
+              <span>2. Mapa sálu (klikni na volné sedadlo)</span>
             </div>
 
-            <div class="simple-seats-grid">
-              <button type="button" class="simple-seat-btn" data-seat-btn="1" onclick="selectStudioSeat(1)">
-                <span class="ssb-title">Sedadlo 1</span>
-                <span class="ssb-sub">1. řada • 50 Kč</span>
-              </button>
-              <button type="button" class="simple-seat-btn" data-seat-btn="2" onclick="selectStudioSeat(2)">
-                <span class="ssb-title">Sedadlo 2</span>
-                <span class="ssb-sub">1. řada • 55 Kč</span>
-              </button>
-              <button type="button" class="simple-seat-btn" data-seat-btn="3" onclick="selectStudioSeat(3)">
-                <span class="ssb-title">Sedadlo 3</span>
-                <span class="ssb-sub">1. řada • 50 Kč</span>
-              </button>
-              <button type="button" class="simple-seat-btn" data-seat-btn="4" onclick="selectStudioSeat(4)">
-                <span class="ssb-title">Sedadlo 4</span>
-                <span class="ssb-sub">2. řada • 55 Kč</span>
-              </button>
-              <button type="button" class="simple-seat-btn" data-seat-btn="5" onclick="selectStudioSeat(5)">
-                <span class="ssb-title">👑 Sedadlo 5</span>
-                <span class="ssb-sub">VIP • 65 Kč</span>
-              </button>
-              <button type="button" class="simple-seat-btn" data-seat-btn="6" onclick="selectStudioSeat(6)">
-                <span class="ssb-title">Sedadlo 6</span>
-                <span class="ssb-sub">2. řada • 55 Kč</span>
-              </button>
-            </div>
+            <div class="cinema-2d-map-box">
+              <div class="map-screen-bar">🎬 Projekční plátno (120")</div>
 
-            <div class="sb-legend">
-              <div class="legend-item"><div class="legend-box" style="border-color:#d4af37; background:transparent;"></div> Volno</div>
-              <div class="legend-item"><div class="legend-box" style="border-color:#fff; background:#d4af37;"></div> Vybráno</div>
-              <div class="legend-item"><div class="legend-box" style="border-color:rgba(239,68,68,0.5); background:#231014;"></div> Obsazeno</div>
+              <div class="map-couch-row">
+                <div class="map-row-label">1. řada • Přední gauč</div>
+                <div class="map-couch-seats">
+                  <button type="button" class="map-seat-btn" data-seat-btn="1" onclick="selectMapSeat(1)">
+                    <span class="msb-num">Sedadlo 1</span>
+                    <span class="msb-pos">Vlevo</span>
+                  </button>
+                  <button type="button" class="map-seat-btn" data-seat-btn="2" onclick="selectMapSeat(2)">
+                    <span class="msb-num">Sedadlo 2</span>
+                    <span class="msb-pos">Střed</span>
+                  </button>
+                  <button type="button" class="map-seat-btn" data-seat-btn="3" onclick="selectMapSeat(3)">
+                    <span class="msb-num">Sedadlo 3</span>
+                    <span class="msb-pos">Vpravo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="map-couch-row" style="margin-bottom: 0;">
+                <div class="map-row-label">2. řada • Vyvýšený gauč</div>
+                <div class="map-couch-seats">
+                  <button type="button" class="map-seat-btn" data-seat-btn="4" onclick="selectMapSeat(4)">
+                    <span class="msb-num">Sedadlo 4</span>
+                    <span class="msb-pos">Vlevo</span>
+                  </button>
+                  <button type="button" class="map-seat-btn" data-seat-btn="5" onclick="selectMapSeat(5)">
+                    <span class="msb-num">👑 Sedadlo 5</span>
+                    <span class="msb-pos">VIP Střed</span>
+                  </button>
+                  <button type="button" class="map-seat-btn" data-seat-btn="6" onclick="selectMapSeat(6)">
+                    <span class="msb-num">Sedadlo 6</span>
+                    <span class="msb-pos">Vpravo</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="sb-legend">
+                <div class="legend-item"><div class="legend-box" style="border-color:#d4af37; background:transparent;"></div> Volno</div>
+                <div class="legend-item"><div class="legend-box" style="border-color:#fff; background:#d4af37;"></div> Vybráno</div>
+                <div class="legend-item"><div class="legend-box" style="border-color:rgba(239,68,68,0.5); background:#231014;"></div> Obsazeno</div>
+              </div>
             </div>
           </div>
 
-          <!-- Pravá část: Formulář rezervace -->
+          <!-- Pravá strana: Formulář dokončení rezervace -->
           <div>
             <div class="sb-block-title">
-              <span>3. Dokončit rezervaci</span>
+              <span>3. Údaje k rezervaci</span>
             </div>
 
             <div class="sb-summary-pill">
-              <span id="studio-sum-text">Zatím nevybráno sedadlo</span>
-              <strong id="studio-sum-price">— Kč</strong>
+              <span id="map-sum-text">Zatím nevybráno sedadlo</span>
+              <strong id="map-sum-badge">Vyber místo</strong>
             </div>
 
-            <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" target="hidden_iframe" onsubmit="return submitReservation(this, 'studio-seat-input')">
-              <input type="hidden" name="Vybraná událost" id="studio-event-input" value="Avengers: Doomsday (So 22. 5. 2027 • 15:00)">
-              <input type="hidden" name="Vybrané sedadlo" id="studio-seat-input" value="">
-              <input type="hidden" name="Cena vstupného" id="studio-price-input" value="">
-              <input type="hidden" name="_subject" value="Nová rezervace vstupenky – Kino ve mlýně (2027)">
+            <form action="https://formsubmit.co/kinovemlyne@seznam.cz" method="POST" target="hidden_iframe" onsubmit="return submitReservation(this, 'map-seat-input')">
+              <input type="hidden" name="Vybraná událost" id="map-event-input" value="Avengers: Doomsday (So 22. 5. 2027 • 15:00)">
+              <input type="hidden" name="Vybrané sedadlo" id="map-seat-input" value="">
+              <input type="hidden" name="_subject" value="Nová rezervace místa – Kino ve mlýně (2027)">
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_next" value="https://jakubhitl.github.io/kinoveml-n-/diky.html">
 
-              <input type="text" name="Jméno" id="studio-res-name" placeholder="Vaše jméno a příjmení" required>
-              <input type="email" name="Email" id="studio-res-email" placeholder="Váš e-mail" required>
+              <input type="text" name="Jméno" id="map-res-name" placeholder="Vaše jméno a příjmení" required>
+              <input type="email" name="Email" id="map-res-email" placeholder="Váš e-mail" required>
 
-              <select name="Platba" required>
-                <option value="" disabled selected>Způsob platby</option>
-                <option>QR kód (předem)</option>
-                <option>Na místě před promítáním</option>
-              </select>
-
-              <div style="text-align: left; margin: 10px 0 12px; font-size: 0.82rem; display: flex; align-items: flex-start; gap: 10px;">
-                <input type="checkbox" id="studio-terms" name="Souhlas s podmínkami" value="Ano" required style="margin-top: 2px;">
-                <label for="studio-terms" style="color: #ccc; cursor: pointer; line-height: 1.45;">Souhlasím s cenou vybraného sedadla a potvrzuji rezervaci.</label>
+              <div style="text-align: left; margin: 10px 0 14px; font-size: 0.82rem; display: flex; align-items: flex-start; gap: 10px;">
+                <input type="checkbox" id="map-terms" name="Souhlas s podmínkami" value="Ano" required style="margin-top: 2px;">
+                <label for="map-terms" style="color: #ccc; cursor: pointer; line-height: 1.45;">Potvrzuji závaznou rezervaci vybraného místa v sále.</label>
               </div>
 
-              <button type="submit" id="studio-submit-btn">🎟️ Rezervovat vstupenku</button>
+              <button type="submit" id="map-submit-btn">🎟️ Rezervovat místo</button>
             </form>
           </div>
         </div>
@@ -2116,17 +2111,18 @@
       }
     };
 
-    const seatPricing2027 = {
-      1: { price: 50, row: "1. řada – vlevo", tier: "Základní" },
-      2: { price: 55, row: "1. řada – střed", tier: "Standard" },
-      3: { price: 50, row: "1. řada – vpravo", tier: "Základní" },
-      4: { price: 55, row: "2. řada – vlevo", tier: "Standard" },
-      5: { price: 65, row: "2. řada – střed", tier: "VIP" },
-      6: { price: 55, row: "2. řada – vpravo", tier: "Standard" }
+    const seatDetails2027 = {
+      1: { row: "1. řada – vlevo", tier: "Základní" },
+      2: { row: "1. řada – střed", tier: "Standard" },
+      3: { row: "1. řada – vpravo", tier: "Základní" },
+      4: { row: "2. řada – vlevo", tier: "Standard" },
+      5: { row: "2. řada – střed", tier: "VIP" },
+      6: { row: "2. řada – vpravo", tier: "Standard" }
     };
 
-    let currentStudioMovieKey = "avengers";
-    let currentStudioSeatNum = null;
+    let currentMapMovieKey = "avengers";
+    let currentMapSeatNum = null;
+    let vtInspectedSeatNum = null;
 
     function getYoutubeEmbedUrl(url) {
       const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
@@ -2157,7 +2153,7 @@
       document.getElementById('trailer-youtube-fallback').href = m.trailerUrl;
       document.getElementById('trailer-book-btn').onclick = () => {
         closeTrailerModal();
-        goTo3DBooking(movieKey);
+        goToHallMap(movieKey);
       };
       document.getElementById('trailer-modal').classList.add('active');
     }
@@ -2167,48 +2163,45 @@
       document.getElementById('trailer-iframe').src = "";
     }
 
-    function goTo3DBooking(movieKey) {
-      selectStudioMovie(movieKey);
-      const el = document.getElementById('virtualni-kino');
+    function goToHallMap(movieKey, seatNum) {
+      if (movieKey) selectMapMovie(movieKey);
+      if (seatNum) selectMapSeat(seatNum);
+      const el = document.getElementById('mapa-salu');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // --- VÝBĚR FILMU VE 3D SEKCI ---
-    function selectStudioMovie(movieKey) {
+    // --- VÝBĚR FILMU V MAPĚ SÁLU ---
+    function selectMapMovie(movieKey) {
       const m = movies2027[movieKey];
       if (!m) return;
-      currentStudioMovieKey = movieKey;
+      currentMapMovieKey = movieKey;
 
-      const selectEl = document.getElementById('simple-movie-select');
+      const selectEl = document.getElementById('map-movie-select');
       if (selectEl) selectEl.value = movieKey;
 
-      document.getElementById('studio-event-input').value = m.eventValue;
+      document.getElementById('map-event-input').value = m.eventValue;
 
       if (typeof vtScreenSlideMode !== 'undefined') {
         vtScreenSlideMode = m.slideMode;
       }
 
-      refreshStudioSeatButtons();
-      updateSimpleBookingSummary();
+      refreshMapSeatButtons();
+      updateMapBookingSummary();
     }
 
-    // --- VÝBĚR SEDADLA (PROPOJENO SE 3D SÁLEM) ---
-    function selectStudioSeat(seatNum, skip3DCamera) {
-      const statusMap = OBSAZENA_SEDADLA[currentStudioMovieKey] || {};
+    // --- VÝBĚR SEDADLA V MAPĚ SÁLU ---
+    function selectMapSeat(seatNum) {
+      const statusMap = OBSAZENA_SEDADLA[currentMapMovieKey] || {};
       if (statusMap[seatNum] === "obsazeno") return;
 
-      currentStudioSeatNum = seatNum;
-      refreshStudioSeatButtons();
-      updateSimpleBookingSummary();
-
-      if (!skip3DCamera && typeof focusSeat3D === 'function') {
-        focusSeat3D(seatNum, true);
-      }
+      currentMapSeatNum = seatNum;
+      refreshMapSeatButtons();
+      updateMapBookingSummary();
     }
 
-    function refreshStudioSeatButtons() {
-      const statusMap = OBSAZENA_SEDADLA[currentStudioMovieKey] || {};
-      document.querySelectorAll('.simple-seat-btn').forEach(btn => {
+    function refreshMapSeatButtons() {
+      const statusMap = OBSAZENA_SEDADLA[currentMapMovieKey] || {};
+      document.querySelectorAll('.map-seat-btn').forEach(btn => {
         const n = parseInt(btn.getAttribute('data-seat-btn'), 10);
         const isOccupied = statusMap[n] === "obsazeno";
         btn.classList.toggle('occupied', isOccupied);
@@ -2216,50 +2209,66 @@
 
         if (isOccupied) {
           btn.classList.remove('active');
-          if (currentStudioSeatNum === n) {
-            currentStudioSeatNum = null;
+          if (currentMapSeatNum === n) {
+            currentMapSeatNum = null;
           }
         } else {
-          btn.classList.toggle('active', currentStudioSeatNum === n);
+          btn.classList.toggle('active', currentMapSeatNum === n);
         }
       });
-
-      if (typeof updateSeatHighlightState === 'function') {
-        updateSeatHighlightState();
-      }
     }
 
-    function updateSimpleBookingSummary() {
-      const m = movies2027[currentStudioMovieKey];
-      const sumText = document.getElementById('studio-sum-text');
-      const sumPrice = document.getElementById('studio-sum-price');
-      const seatInput = document.getElementById('studio-seat-input');
-      const priceInput = document.getElementById('studio-price-input');
-      const submitBtn = document.getElementById('studio-submit-btn');
+    function updateMapBookingSummary() {
+      const m = movies2027[currentMapMovieKey];
+      const sumText = document.getElementById('map-sum-text');
+      const sumBadge = document.getElementById('map-sum-badge');
+      const seatInput = document.getElementById('map-seat-input');
+      const submitBtn = document.getElementById('map-submit-btn');
 
-      if (!currentStudioSeatNum) {
-        sumText.innerHTML = `<strong>${m.title}</strong> • Vyber sedadlo`;
-        sumPrice.innerText = "— Kč";
+      if (!currentMapSeatNum) {
+        sumText.innerHTML = `<strong>${m.title}</strong> • Vyber sedadlo v mapě`;
+        sumBadge.innerText = "Nevybráno";
         seatInput.value = "";
-        priceInput.value = "";
-        submitBtn.innerText = "🎟️ Rezervovat vstupenku";
+        submitBtn.innerText = "🎟️ Rezervovat místo";
       } else {
-        const info = seatPricing2027[currentStudioSeatNum];
-        sumText.innerHTML = `<strong>${m.title}</strong> • Sedadlo č. ${currentStudioSeatNum} (${info.tier})`;
-        sumPrice.innerText = `${info.price} Kč`;
-        seatInput.value = `Sedadlo číslo ${currentStudioSeatNum} (${info.tier} – ${info.price} Kč)`;
-        priceInput.value = `${info.price} Kč`;
-        submitBtn.innerText = `🎟️ Rezervovat sedadlo č. ${currentStudioSeatNum} (${info.price} Kč)`;
+        const info = seatDetails2027[currentMapSeatNum];
+        sumText.innerHTML = `<strong>${m.title}</strong> • Sedadlo č. ${currentMapSeatNum} (${info.row})`;
+        sumBadge.innerText = `Místo č. ${currentMapSeatNum}`;
+        seatInput.value = `Sedadlo číslo ${currentMapSeatNum} (${info.row})`;
+        submitBtn.innerText = `🎟️ Rezervovat místo č. ${currentMapSeatNum}`;
       }
     }
 
     function validateReservation(seatInputId) {
-      const seatInput = document.getElementById(seatInputId || 'studio-seat-input');
+      const seatInput = document.getElementById(seatInputId || 'map-seat-input');
       if (!seatInput || !seatInput.value) {
-        alert("Před odesláním rezervace si prosím zvolte jedno volné sedadlo (1–6).");
+        alert("Před odesláním rezervace si prosím v mapě sálu vyberte jedno volné sedadlo (1–6).");
         return false;
       }
       return true;
+    }
+
+    // --- PŘENOS ZE 3D PROHLÍDKY DO MAPY SÁLU ---
+    function transferSeatToHallMap(chosenMovieKey) {
+      if (!vtInspectedSeatNum) return;
+      const targetSeat = vtInspectedSeatNum;
+
+      if (chosenMovieKey) {
+        goToHallMap(chosenMovieKey, targetSeat);
+        return;
+      }
+
+      const availableKeys = Object.keys(movies2027).filter(k => {
+        const st = OBSAZENA_SEDADLA[k] || {};
+        return st[targetSeat] !== "obsazeno";
+      });
+
+      const currentStatus = (OBSAZENA_SEDADLA[currentMapMovieKey] || {})[targetSeat];
+      const targetMovie = currentStatus !== "obsazeno"
+        ? currentMapMovieKey
+        : (availableKeys[0] || currentMapMovieKey);
+
+      goToHallMap(targetMovie, targetSeat);
     }
 
     // --- VLASTNÍ KURZOR ---
@@ -2269,7 +2278,7 @@
     
     function refreshCursorListeners() {
       if (window.matchMedia("(pointer: fine)").matches) {
-        const interactiveElements = document.querySelectorAll('a, button, select, input, .menu-btn, .close-modal, .simple-seat-btn, .vt-btn, .vt-mini-btn, .vt-hotspot, .vt-standup-btn, .copy-acc-btn');
+        const interactiveElements = document.querySelectorAll('a, button, select, input, .menu-btn, .close-modal, .map-seat-btn, .vt-btn, .vt-mini-btn, .vt-hotspot, .vt-standup-btn, .vt-reserve-seat-cta, .vt-avail-movie-item, .copy-acc-btn');
         interactiveElements.forEach(el => {
           el.removeEventListener('mouseenter', addCursorHover);
           el.removeEventListener('mouseleave', removeCursorHover);
@@ -2314,13 +2323,13 @@
     AOS.init({ duration: 900, once: true, offset: 50 });
 
     function toggleMenu() {
-      if (window.innerWidth <= 1080) {
+      if (window.innerWidth <= 1140) {
         document.getElementById("nav-list").classList.toggle("active");
         document.querySelector(".menu-btn").classList.toggle("open");
       }
     }
     function closeMenu() {
-      if (window.innerWidth <= 1080) {
+      if (window.innerWidth <= 1140) {
         document.getElementById("nav-list").classList.remove("active");
         document.querySelector(".menu-btn").classList.remove("open");
       }
@@ -2347,10 +2356,10 @@
       if(user) {
         document.getElementById('nav-auth-btn').innerText = user + " (Odhlásit)";
         document.getElementById('nav-auth-btn').onclick = () => { localStorage.clear(); location.reload(); };
-        if(document.getElementById('studio-res-name')) document.getElementById('studio-res-name').value = user;
+        if(document.getElementById('map-res-name')) document.getElementById('map-res-name').value = user;
       }
-      if (email && document.getElementById('studio-res-email')) {
-        document.getElementById('studio-res-email').value = email;
+      if (email && document.getElementById('map-res-email')) {
+        document.getElementById('map-res-email').value = email;
       }
     }
 
@@ -2416,7 +2425,7 @@
 
     window.onload = () => {
       updateUI();
-      selectStudioMovie('avengers');
+      selectMapMovie('avengers');
       setTimeout(() => {
         var map = L.map("map").setView([49.0239, 16.2558], 16);
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
@@ -2545,25 +2554,30 @@
         desc: "Pravý reproduktor Tesla tvořící plný prostorový stereo zvuk sálu."
       },
       couch1: {
-        tag: "1. řada • Sedadla 1, 2, 3 (50–55 Kč)",
+        tag: "1. řada • Sedadla 1, 2, 3",
         title: "Přední gauč (místa 1–3 zleva doprava)",
-        desc: "Třímístný gauč v první řadě. Sedadla 1 a 3 stojí 50 Kč, prostřední sedadlo 2 stojí 55 Kč."
+        desc: "Třímístný gauč v první řadě přímo před plátnem."
       },
       couch2: {
-        tag: "2. řada • Sedadla 4, 5 VIP, 6 (55–65 Kč)",
+        tag: "2. řada • Sedadla 4, 5 VIP, 6",
         title: "Vyvýšený zadní gauč (místa 4–6 zleva doprava)",
-        desc: "Vyvýšený zadní gauč. Sedadla 4 a 6 stojí 55 Kč, nejlepší prostřední VIP sedadlo 5 stojí 65 Kč."
+        desc: "Vyvýšený zadní gauč se skvělým nadhledem na celé plátno."
       }
     };
 
     function open3DInfo(key) {
       const item = infoDatabase3D[key];
       if (!item) return;
+      vtInspectedSeatNum = null;
       document.getElementById('vt-info-tag').innerText = item.tag;
       document.getElementById('vt-info-title').innerText = item.title;
       document.getElementById('vt-info-desc').innerText = item.desc;
+
+      document.getElementById('vt-avail-movies-box').style.display = 'none';
+      document.getElementById('vt-reserve-seat-cta').style.display = 'none';
       const standupBtn = document.getElementById('vt-standup-btn');
       if (standupBtn) standupBtn.style.display = vtSeatedSeatNum ? 'inline-block' : 'none';
+
       document.getElementById('vt-info-drawer').classList.add('active');
     }
 
@@ -2672,10 +2686,8 @@
       close3DInfo();
     }
 
-    function focusSeat3D(seatNum, fromButtons) {
-      const statusMap = OBSAZENA_SEDADLA[currentStudioMovieKey] || {};
-      if (statusMap[seatNum] === "obsazeno") return;
-
+    // KLIKNUTÍ NA SEDADLO VE 3D PROHLÍDCE: UKÁŽE VÝHLED, DOSTUPNÉ FILMY A TLAČÍTKO "REZERVOVAT MÍSTO"
+    function inspectSeatIn3D(seatNum) {
       const seatPositions = {
         1: { pos: [-0.91, 1.02, -0.62], look: [-0.25, 1.68, -2.95] },
         2: { pos: [-0.25, 1.02, -0.62], look: [-0.25, 1.68, -2.95] },
@@ -2685,27 +2697,55 @@
         6: { pos: [ 0.41, 1.36,  0.76], look: [-0.25, 1.62, -2.95] }
       };
       const sp = seatPositions[seatNum];
-      const pInfo = seatPricing2027[seatNum];
-      if (!sp || !pInfo || !vtCamera) return;
+      const sInfo = seatDetails2027[seatNum];
+      if (!sp || !sInfo || !vtCamera) return;
 
       vtSeatedSeatNum = seatNum;
+      vtInspectedSeatNum = seatNum;
       vtCamTargetPos = new THREE.Vector3(...sp.pos);
       vtCamTargetLook = new THREE.Vector3(...sp.look);
 
       document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
 
-      document.getElementById('vt-info-tag').innerText = `Sedadlo č. ${seatNum} • ${pInfo.tier} • ${pInfo.price} Kč`;
-      document.getElementById('vt-info-title').innerText = `Výhled ze sedadla č. ${seatNum} (${pInfo.row})`;
-      document.getElementById('vt-info-desc').innerText = `Cena sedadla je ${pInfo.price} Kč. Místo je vybrané ve formuláři pod sálem.`;
+      document.getElementById('vt-info-tag').innerText = `Sedadlo č. ${seatNum} • ${sInfo.tier}`;
+      document.getElementById('vt-info-title').innerText = `Výhled ze sedadla č. ${seatNum} (${sInfo.row})`;
+
+      // Najde všechny filmy, na které je toto sedadlo volné
+      const availBox = document.getElementById('vt-avail-movies-box');
+      const chipsWrap = document.getElementById('vt-avail-chips');
+      const reserveBtn = document.getElementById('vt-reserve-seat-cta');
+      chipsWrap.innerHTML = '';
+
+      const availableMovies = Object.values(movies2027).filter(m => {
+        const st = OBSAZENA_SEDADLA[m.key] || {};
+        return st[seatNum] !== "obsazeno";
+      });
+
+      if (availableMovies.length > 0) {
+        document.getElementById('vt-info-desc').innerText = `Toto místo je k dispozici pro níže uvedené projekce. Klikni na film nebo na tlačítko Rezervovat místo.`;
+        availBox.style.display = 'block';
+        reserveBtn.style.display = 'inline-block';
+        reserveBtn.innerText = `🪑 Rezervovat místo č. ${seatNum}`;
+
+        availableMovies.forEach(m => {
+          const itemBtn = document.createElement('button');
+          itemBtn.type = 'button';
+          itemBtn.className = 'vt-avail-movie-item';
+          itemBtn.innerHTML = `<span><strong>${m.title}</strong> (${m.dateShort})</span><span class="badge-free">Volno →</span>`;
+          itemBtn.onclick = () => transferSeatToHallMap(m.key);
+          chipsWrap.appendChild(itemBtn);
+        });
+      } else {
+        document.getElementById('vt-info-desc').innerText = `Toto sedadlo je bohužel obsazené na všechny aktuální projekce.`;
+        availBox.style.display = 'none';
+        reserveBtn.style.display = 'none';
+      }
 
       const standupBtn = document.getElementById('vt-standup-btn');
       if (standupBtn) standupBtn.style.display = 'inline-block';
       document.getElementById('vt-info-drawer').classList.add('active');
 
-      if (!fromButtons) {
-        selectStudioSeat(seatNum, true);
-      }
-
+      refreshCursorListeners();
       if (typeof updateSeatHighlightState === 'function') updateSeatHighlightState();
     }
 
@@ -2842,16 +2882,12 @@
       let hoveredSeatNum = null;
 
       updateSeatHighlightState = function() {
-        const statusMap = OBSAZENA_SEDADLA[currentStudioMovieKey] || {};
         for (let num = 1; num <= 6; num++) {
-          const isOccupied = (statusMap[num] === "obsazeno");
-          const isSelected = (currentStudioSeatNum === num || vtSeatedSeatNum === num);
+          const isSeated = (vtSeatedSeatNum === num);
           const isHovered = (hoveredSeatNum === num);
           seatMeshesByNum[num].forEach(mesh => {
             if (!mesh.material || !mesh.material.emissive) return;
-            if (isOccupied) {
-              mesh.material.emissive.setHex(0x3a0808);
-            } else if (isSelected) {
+            if (isSeated) {
               mesh.material.emissive.setHex(0x4d3b08);
             } else if (isHovered) {
               mesh.material.emissive.setHex(0x362a06);
@@ -2981,19 +3017,19 @@
             c1: '#0a2e20', c2: '#06150f', accent: '#34d399',
             kicker: 'SEZÓNA 2027 • SOBOTA 22. KVĚTNA V 15:00 • DISNEY+',
             title: 'AVENGERS: DOOMSDAY',
-            sub: 'Originální znění + české titulky • Vstupné 50–65 Kč'
+            sub: 'Originální znění + české titulky • Kapacita 6 míst'
           },
           spiderman: {
             c1: '#3b0d18', c2: '#0f172a', accent: '#f87171',
             kicker: 'SEZÓNA 2027 • SOBOTA 10. ČERVENCE V 15:00 • HBO MAX',
             title: 'SPIDER-MAN: BRAND NEW DAY',
-            sub: 'Originální znění + české titulky • Vstupné 50–65 Kč'
+            sub: 'Originální znění + české titulky • Kapacita 6 míst'
           },
           slunce: {
             c1: '#451a03', c2: '#140c05', accent: '#fbbf24',
             kicker: 'SEZÓNA 2027 • SOBOTA 31. ČERVENCE V 15:00 • NETFLIX',
             title: 'SLUNCE, SENO, JAHODY',
-            sub: 'České znění (originál) • Vstupné 50–65 Kč'
+            sub: 'České znění (originál) • Kapacita 6 míst'
           }
         };
 
@@ -3256,15 +3292,10 @@
 
         if (hoverTooltip) {
           if (foundSeat) {
-            const statusMap = OBSAZENA_SEDADLA[currentStudioMovieKey] || {};
-            const isOcc = statusMap[foundSeat] === "obsazeno";
-            const pInfo = seatPricing2027[foundSeat];
             hoverTooltip.style.display = 'block';
             hoverTooltip.style.left = (e.clientX - rect.left) + 'px';
             hoverTooltip.style.top = (e.clientY - rect.top) + 'px';
-            hoverTooltip.innerText = isOcc
-              ? `🚫 Sedadlo č. ${foundSeat} – Obsazeno`
-              : `🪑 Sedadlo č. ${foundSeat} (${pInfo.price} Kč) – klikni`;
+            hoverTooltip.innerText = `🪑 Sedadlo č. ${foundSeat} – zobrazit dostupné filmy`;
           } else {
             hoverTooltip.style.display = 'none';
           }
@@ -3294,7 +3325,7 @@
         if (hits.length > 0) {
           const hitObj = hits[0].object;
           if (hitObj.userData.seatNum) {
-            focusSeat3D(hitObj.userData.seatNum);
+            inspectSeatIn3D(hitObj.userData.seatNum);
           } else if (hitObj.userData.infoKey) {
             open3DInfo(hitObj.userData.infoKey);
           }
