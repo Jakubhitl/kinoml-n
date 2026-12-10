@@ -977,21 +977,24 @@
        VYSKAKOVACÍ MODÁL REZERVACE MÍSTA (MAPA SÁLU)
        ========================================================================= */
     .booking-modal-box {
-      max-width: 920px;
-      padding: 30px 22px 26px;
+      width: 96%;
+      max-width: 960px;
+      padding: 28px 20px 24px;
       text-align: left;
+      overflow-x: hidden;
     }
     @media (min-width: 768px) {
-      .booking-modal-box { padding: 36px 36px 32px; }
+      .booking-modal-box { padding: 36px 34px 32px; }
     }
     .booking-modal-head {
       margin-bottom: 22px;
       padding-bottom: 16px;
+      padding-right: 34px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .booking-modal-head h3 {
       font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3.5vw, 1.85rem);
+      font-size: clamp(1.35rem, 3.5vw, 1.85rem);
       color: #fff;
       margin-bottom: 4px;
     }
@@ -1001,22 +1004,31 @@
     }
     .hall-map-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       align-items: start;
+      width: 100%;
     }
-    @media (min-width: 820px) {
-      .hall-map-grid { grid-template-columns: 1.15fr 1fr; gap: 30px; }
+    @media (min-width: 900px) {
+      .hall-map-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 28px;
+      }
+    }
+    .hall-map-grid > div {
+      min-width: 0;
+      width: 100%;
     }
 
     .cinema-2d-map-box {
       background: rgba(6, 6, 9, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
-      padding: 20px 16px;
+      padding: 20px 14px;
+      width: 100%;
     }
     .map-screen-bar {
-      width: 88%;
+      width: 90%;
       max-width: 360px;
       margin: 0 auto 22px;
       text-align: center;
@@ -1044,23 +1056,24 @@
     }
     .map-couch-seats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 16px;
-      padding: 9px;
+      padding: 8px;
     }
     .map-seat-btn {
       background: rgba(20, 20, 28, 0.92);
       border: 1.5px solid rgba(212, 175, 55, 0.45);
       color: #fff;
       border-radius: 12px;
-      padding: 13px 6px;
+      padding: 13px 4px;
       text-align: center;
       font-family: var(--font-sans);
       cursor: pointer;
       transition: all 0.2s ease;
+      min-width: 0;
     }
     .map-seat-btn:hover:not(.occupied) {
       background: rgba(212, 175, 55, 0.16);
@@ -1081,7 +1094,7 @@
     }
     .msb-num {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 800;
     }
     .msb-pos {
@@ -1103,7 +1116,7 @@
       font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       color: var(--gold-light);
       margin-bottom: 8px;
       display: flex;
@@ -1123,7 +1136,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+      word-break: break-word;
     }
     .sb-summary-pill strong { color: var(--gold-light); }
 
@@ -1422,7 +1437,7 @@
       display: none; position: fixed; inset: 0;
       background: rgba(3, 3, 5, 0.88);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      z-index: 2000; justify-content: center; align-items: center; padding: 16px;
+      z-index: 2000; justify-content: center; align-items: center; padding: 14px;
       opacity: 0; transition: opacity 0.3s ease;
     }
     .custom-modal.active { display: flex; opacity: 1; }
@@ -1435,11 +1450,19 @@
       max-height: 94vh; overflow-y: auto;
       animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    .modal-content.booking-modal-box {
+      max-width: 960px;
+      padding: 28px 20px 24px;
+      text-align: left;
+    }
     @keyframes modalPop {
       from { opacity: 0; transform: scale(0.95) translateY(12px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @media (min-width: 768px) { .modal-content { padding: 42px 34px; border-radius: 28px; } }
+    @media (min-width: 768px) {
+      .modal-content { padding: 42px 34px; border-radius: 28px; }
+      .modal-content.booking-modal-box { padding: 36px 34px 32px; }
+    }
     .close-modal {
       position: absolute; top: 14px; right: 18px; font-size: 28px; color: #aaa;
       transition: 0.25s; padding: 4px; line-height: 1; cursor: pointer; z-index: 5;
@@ -1702,7 +1725,7 @@
         <li><a href="#program" onclick="closeMenu()">Program</a></li>
         <li><a href="#kino" onclick="closeMenu()">O kině</a></li>
         <li><a href="#virtualni-kino" onclick="closeMenu()">3D Sál</a></li>
-        <li><a onclick="closeMenu(); openBookingModal();">Rezervace</a></li>
+        <li><a href="javascript:void(0)" onclick="closeMenu(); openBookingModal();">Rezervace</a></li>
         <li><a href="#rekonstrukce" onclick="closeMenu()">Rekonstrukce</a></li>
         <li><a href="#kinoid" onclick="closeMenu()">KinoID</a></li>
         <li><a href="#originals" onclick="closeMenu()">Originals</a></li>
