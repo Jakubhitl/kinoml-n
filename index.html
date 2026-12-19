@@ -582,6 +582,12 @@
       color: var(--gold-light);
       background: rgba(212, 175, 55, 0.08);
     }
+    .meta-tag.rating {
+      border-color: rgba(246, 226, 156, 0.42);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.14);
+      font-weight: 700;
+    }
     .meta-tag.seats-count {
       border-color: rgba(52, 211, 153, 0.35);
       color: #6ee7b7;
@@ -1862,6 +1868,13 @@
     }
     footer a { color: var(--gold-light); text-decoration: none; font-size: 1rem; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
+    .footer-os {
+      margin-top: 16px;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      opacity: 0.65;
+      letter-spacing: 0.8px;
+    }
   </style>
 </head>
 <body>
@@ -2108,6 +2121,7 @@
                 <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                 Originál + CZ titulky
               </span>
+              <span class="meta-tag rating">6,9/10</span>
               <span class="meta-tag">
                 <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 Začátek 15:00
@@ -2149,6 +2163,7 @@
                 <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
                 Originál + CZ titulky
               </span>
+              <span class="meta-tag rating">7,8/10</span>
               <span class="meta-tag">
                 <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 Začátek 15:00
@@ -2190,6 +2205,7 @@
                 <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 České znění (originál)
               </span>
+              <span class="meta-tag rating">7/10</span>
               <span class="meta-tag">
                 <svg class="sf-icon sf-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 Začátek 15:00
@@ -2503,6 +2519,7 @@
   <footer>
     <div class="footer-brand">KINO VE MLÝNĚ</div>
     <p><a href="mailto:kinovemlyne@seznam.cz">kinovemlyne@seznam.cz</a></p>
+    <div class="footer-os">Kino OS 27.5</div>
   </footer>
 
   <!-- VISION AI ASISTENT -->
