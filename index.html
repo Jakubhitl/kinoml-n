@@ -1874,37 +1874,38 @@
       color: var(--text-muted);
       opacity: 0.65;
       letter-spacing: 0.8px;
-      {
-        .originals-trailer-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      margin: 26px auto 0;
-      padding-top: 56.25%; /* Poměr stran 16:9 */
-      border-radius: 18px;
-      overflow: hidden;
-      background: #000;
-      border: 1.5px solid var(--border-gold);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75), 0 0 25px rgba(212, 175, 55, 0.14);
-    }
-    .originals-trailer-wrapper iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-    .originals-trailer-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--gold-light);
-      margin: 28px auto -16px;
-    }
+       }
+       .originals-trailer-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+  border: 1.5px solid var(--border-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+}
+.originals-trailer-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.originals-trailer-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+  margin: 34px auto 14px;
+}
     
   </style>
 </head>
